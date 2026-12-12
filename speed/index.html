@@ -180,7 +180,7 @@ function fillFreno(){
 }
 const STAGE={mvp:"Idea o MVP",seed:"Pre-seed o seed",serie:"Serie A en adelante"};
 const R={
-  marca:{t:"Brand sprint para salir al mercado.",x:"Identidad, sistema básico y un kit para landing, deck y redes, para que el producto se vea tan serio como lo que resuelve. Sprint cerrado y, si después quieren, la sostengo por mes.",p:"Ethereum Lima: identidad desde cero para un evento cripto, con un símbolo que esconde la palabra LIMA, llevada al escenario frente a unas 400 personas.",l:"Ver cómo trabaja el estudio",u:STUDIO},
+  marca:{t:"Un brand sprint para dejar atrás la cara de MVP.",x:"Identidad, sistema básico y un kit para landing, deck y redes, para que el producto se vea tan serio como lo que resuelve. Sprint cerrado y, si después quieren, la sostengo por mes.",p:"Ethereum Lima: identidad desde cero para un evento cripto, con un símbolo que esconde la palabra LIMA, llevada al escenario frente a unas 400 personas.",l:"Ver cómo trabaja el estudio",u:STUDIO},
   ronda:{t:"Una marca a la altura de la ronda.",x:"Que lo que cuentan en el pitch se vea del tamaño de lo que piden: identidad ajustada, deck y landing que cuenten la misma historia. Sprint cerrado, antes de salir a levantar.",p:"Ludé: identidad desde cero y un brandbook de 55 páginas que cuenta la marca para que cualquiera la entienda y la use.",l:"Ver cómo trabaja el estudio",u:STUDIO},
   plan:{t:"Sprint de contenido para el lanzamiento.",x:"Estrategia, tono, formatos y una primera tanda de piezas listas para publicar. Si funciona, seguimos con un fee mensual.",p:"Grupo Home Market: contenido desde 2021, con tonos distintos para su público final y para comercios en la misma cuenta.",l:"Ver cómo trabaja el estudio",u:STUDIO},
   contenido:{t:"Contenido mensual para growth.",x:"Plan, foto, video y piezas todos los meses, con un fee fijo. Ustedes se ocupan del producto y la marca sigue apareciendo.",p:"Grupo Home Market: contenido mensual desde 2021, con tonos distintos para su público final y para comercios en la misma cuenta.",l:"Ver cómo trabaja el estudio",u:STUDIO},
@@ -217,7 +217,7 @@ function show(){
   const k=recommend(a),r=R[k],st=STAGE[a.etapa]||"";
   $("rEyebrow").textContent="Tu resultado · "+st;
   $("rTitle").textContent=r.t;$("rText").textContent=r.x;$("rProof").textContent=r.p;
-  const msg="Hola Guille, te escaneé en el Speed Recruiting. Somos una startup en etapa "+st.toLowerCase()+" y mi resultado fue: "+r.t.replace(/\.$/,"").toLowerCase()+". Somos ... (ref "+ref.toUpperCase()+")";
+  const msg="Hola Guille, te escaneé en el Speed Recruiting. Somos una startup en etapa "+(x=>x.charAt(0).toLowerCase()+x.slice(1))(st)+" y mi resultado fue: "+(x=>x.charAt(0).toLowerCase()+x.slice(1))(r.t.replace(/\.$/,""))+". Somos ... (ref "+ref.toUpperCase()+")";
   $("rWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
   $("rWa").dataset.k=k;
   $("rLink").textContent=r.l;$("rLink").href=r.u;
