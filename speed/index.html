@@ -28,6 +28,7 @@ h2{font-size:clamp(27px,7.6vw,34px);line-height:1.06;letter-spacing:-.02em;font-
 p{font-size:17px;line-height:1.45;color:#3A352E}
 p+p{margin-top:10px}
 .small{font-size:14px;color:var(--soft)}
+.back{margin-top:10px}
 .opts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
 button,.btn{font:inherit;cursor:pointer;border:0;text-decoration:none;display:block;width:100%;text-align:left}
 .opt{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:17px;font-weight:600;color:var(--ink);transition:border-color .15s,transform .08s,background .15s}
@@ -68,7 +69,7 @@ footer a{color:inherit}
   <section id="s0" class="show">
     <div class="eyebrow">Speed Recruiting · Startups Argentina · 15/12</div>
     <h1>Speed recruiting, al revés.</h1>
-    <p>Esta noche ustedes eligen talento en minutos. Te devuelvo el favor: tres preguntas sobre tu startup y te digo qué necesita tu marca para la etapa en la que están.</p>
+    <p>Tres preguntas sobre tu startup y te digo qué necesita tu marca para la etapa en la que están.</p>
     <div class="spacer"></div>
     <button class="cta" data-go="1">Empezar · 30 segundos</button>
     <button class="ghost" data-go="cand">Vine a buscar laburo, no a contratar</button>
@@ -86,13 +87,9 @@ footer a{color:inherit}
 
   <section id="s2">
     <div class="eyebrow">2 de 3</div>
-    <h2>¿Qué les frena hoy con la marca?</h2>
-    <div class="opts" data-q="freno">
-      <button class="opt" data-v="mvp">El MVP tiene cara de MVP<span>El logo salió de Canva un domingo a la noche.</span></button>
-      <button class="opt" data-v="ronda">Vamos a levantar y el deck no acompaña<span>La historia está, pero no se ve.</span></button>
-      <button class="opt" data-v="growth">Lanzamos y nadie publica nada<span>Growth pide contenido y no hay quien lo haga.</span></button>
-      <button class="opt" data-v="escala">Crecimos y cada equipo hace su marca<span>Producto, ventas y redes parecen tres empresas.</span></button>
-    </div>
+    <h2 id="frenoQ">¿Qué les frena hoy con la marca?</h2>
+    <div class="opts" data-q="freno" id="frenoOpts"></div>
+    <button class="ghost back" data-go="1">← Cambiar la etapa</button>
   </section>
 
   <section id="s3">
@@ -103,6 +100,7 @@ footer a{color:inherit}
       <button class="opt" data-v="fee">Un fee mensual<span>Alguien senior part time, sin sumar headcount.</span></button>
       <button class="opt" data-v="inhouse">Sumarlo al equipo<span>Brand designer o brand manager in-house.</span></button>
     </div>
+    <button class="ghost back" data-go="2">← Volver</button>
   </section>
 
   <section id="res">
@@ -158,6 +156,28 @@ const WA="5491149356044",STUDIO="https://heywillia.github.io/estudio/",PORT="htt
 const API="https://countapi.mileshilliard.com/api/v1/",NS="heywillia-speed-1512-";
 const qs=new URLSearchParams(location.search);
 const ref=(qs.get("f")||"x").toLowerCase().replace(/[^a-z]/g,"").slice(0,1)||"x";
+const FRENO={
+  mvp:{q:"¿Qué les frena hoy con la marca?",o:[
+    ["mvp","El MVP tiene cara de MVP","El logo salió de Canva un domingo a la noche."],
+    ["ronda","Vamos a buscar pre-seed y el deck no acompaña","La idea está, pero no se ve."],
+    ["growth","Lanzamos la beta y nadie se entera","Hay producto, falta que alguien lo cuente."]]},
+  seed:{q:"¿Qué les frena hoy con la marca?",o:[
+    ["mvp","Seguimos con la marca del MVP","El producto creció y la marca quedó atrás."],
+    ["ronda","Se viene la próxima ronda y el deck no acompaña","La tracción está, pero no se ve."],
+    ["growth","Growth pide contenido y no hay quien lo haga","Las redes y la web quedan para después."],
+    ["escala","Entró gente y cada uno hace la marca a su manera","Ventas, producto y redes ya no se parecen."]]},
+  serie:{q:"¿Qué les frena hoy con la marca?",o:[
+    ["mvp","La marca no está a la altura de lo que somos","Facturamos como grandes y nos vemos como en el MVP."],
+    ["ronda","Próxima ronda y la historia no se ve","El deck no cuenta lo que ya lograron."],
+    ["growth","Marketing pide más contenido del que llega a hacer","El equipo no da abasto."],
+    ["escala","Producto, ventas y redes parecen tres empresas","Cada equipo resuelve la marca solo."]]}
+};
+const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function fillFreno(){
+  const f=FRENO[a.etapa]||FRENO.seed;
+  $("frenoQ").textContent=f.q;
+  $("frenoOpts").innerHTML=f.o.map(([v,t,d])=>'<button class="opt" data-v="'+v+'">'+esc(t)+'<span>'+esc(d)+'</span></button>').join("");
+}
 const STAGE={mvp:"Idea o MVP",seed:"Pre-seed o seed",serie:"Serie A en adelante"};
 const R={
   marca:{t:"Brand sprint para salir al mercado.",x:"Identidad, sistema básico y un kit para landing, deck y redes, para que el producto se vea tan serio como lo que resuelve. Sprint cerrado y, si después quieren, la sostengo por mes.",p:"Ethereum Lima: identidad desde cero para un evento cripto, con un símbolo que esconde la palabra LIMA, llevada al escenario frente a unas 400 personas.",l:"Ver cómo trabaja el estudio",u:STUDIO},
@@ -173,7 +193,8 @@ function recommend(a){
   if(a.freno==="ronda")return"ronda";
   if(a.freno==="growth")return a.modo==="sprint"?"plan":"contenido";
   if(a.freno==="escala")return a.modo==="fee"?"fractional":"sistema";
-  return a.modo==="fee"&&a.etapa==="serie"?"fractional":"marca";
+  if(a.etapa==="serie")return a.modo==="fee"?"fractional":"sistema";
+  return "marca";
 }
 let a={},num=null;
 const $=id=>document.getElementById(id);
@@ -185,7 +206,8 @@ function hit(key,cb){
 }
 function seen(k){try{if(sessionStorage.getItem(k))return true;sessionStorage.setItem(k,"1")}catch(e){}return false}
 function dots(n){document.querySelectorAll("#dots b").forEach((b,i)=>b.className=i<n?"on":"")}
-function go(id){
+function go(id,noPush){
+  if(!noPush)history.pushState({id},"");
   document.querySelectorAll("section").forEach(s=>s.classList.remove("show"));
   $(id.length<3?"s"+id:id).classList.add("show");
   dots(id==="res"?3:(/^\d$/.test(id)?Math.max(0,+id-1):0));
@@ -209,10 +231,12 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#rWa")){if(!seen("wa"))hit("wa-"+ref);return}
   const o=e.target.closest(".opt");if(!o)return;
   const q=o.parentNode.dataset.q;a[q]=o.dataset.v;
-  if(q==="etapa")go("2");else if(q==="freno")go("3");else show();
+  if(q==="etapa"){fillFreno();go("2")}else if(q==="freno")go("3");else show();
 });
+history.replaceState({id:"0"},"");
+window.addEventListener("popstate",e=>{const id=(e.state&&e.state.id)||"0";if(id==="2")fillFreno();go(id,true)});
 if(qs.has("stats")){
-  go("stats");
+  go("stats",true);
   const rows=[["a","Si sos una startup…"],["b","Speed recruiting, al revés"],["c","No es un QR…"],["x","Sin sticker"]];
   const get=k=>fetch(API+"get/"+NS+k).then(r=>r.json()).then(j=>parseInt(j.value,10)||0).catch(()=>null);
   Promise.all(rows.flatMap(([c])=>[get("scan-"+c),get("wa-"+c)])).then(v=>{
