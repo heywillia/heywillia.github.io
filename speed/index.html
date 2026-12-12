@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4F1EC">
+<meta name="robots" content="noindex">
+<title>willia · Speed Recruiting al revés</title>
+<meta name="description" content="Tres preguntas sobre tu startup y te digo qué necesita tu marca.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--paper:#F4F1EC;--ink:#16130F;--soft:#6B655D;--line:#E2DCD2;--acc:#DA916A;--acc-t:#8A5536}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:26px 22px 36px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+.dots{display:flex;gap:6px}.dots b{width:22px;height:3px;background:var(--line);border-radius:2px;transition:background .2s}.dots b.on{background:var(--ink)}
+section{display:none;flex-direction:column;flex:1;animation:in .25s ease}
+section.show{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section{animation:none}}
+.eyebrow{font-size:13px;color:var(--acc-t);font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(38px,11vw,52px);line-height:1;letter-spacing:-.03em;font-weight:700;margin-bottom:18px;text-wrap:balance}
+h2{font-size:clamp(27px,7.6vw,34px);line-height:1.06;letter-spacing:-.02em;font-weight:700;margin-bottom:22px;text-wrap:balance}
+p{font-size:17px;line-height:1.45;color:#3A352E}
+p+p{margin-top:10px}
+.small{font-size:14px;color:var(--soft)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+button,.btn{font:inherit;cursor:pointer;border:0;text-decoration:none;display:block;width:100%;text-align:left}
+.opt{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:17px;font-weight:600;color:var(--ink);transition:border-color .15s,transform .08s,background .15s}
+.opt:active{transform:scale(.985);border-color:var(--ink);background:#fff}
+.opt span{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:3px}
+.cta{background:var(--ink);color:var(--paper);border-radius:999px;padding:17px;font-size:17px;font-weight:600;text-align:center;margin-top:auto}
+.cta:active{background:var(--acc);color:var(--ink)}
+.ghost{background:none;color:var(--ink);text-align:center;padding:14px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.spacer{flex:1;min-height:24px}
+.card{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0}
+.card .k{font-size:12px;color:var(--soft);margin-bottom:6px;font-weight:600}
+.card .v{font-size:16px;line-height:1.4}
+.reveal{border-top:1px solid var(--line);margin-top:26px;padding-top:22px}
+.reveal ol{list-style:none;counter-reset:r;margin:14px 0}
+.reveal li{counter-increment:r;font-size:15px;line-height:1.4;padding:7px 0 7px 30px;position:relative;color:#3A352E}
+.reveal li:before{content:counter(r);position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#num{font-weight:700;color:var(--ink)}
+.all{margin-top:8px}
+.all summary{cursor:pointer;font-weight:600;font-size:15px;padding:10px 0;list-style:none}
+.all summary::-webkit-details-marker{display:none}
+.all summary:after{content:" +";color:var(--acc-t)}
+.all[open] summary:after{content:" –"}
+.all ul{list-style:none}
+.all li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.all li b{display:block}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+footer{text-align:center;font-size:12px;color:var(--soft);padding:0 0 24px}
+footer a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="brand" href="../"><i></i>willia</a><span class="dots" id="dots"><b></b><b></b><b></b></span></div>
+
+  <section id="s0" class="show">
+    <div class="eyebrow">Speed Recruiting · Startups Argentina · 15/12</div>
+    <h1>Speed recruiting, al revés.</h1>
+    <p>Esta noche ustedes eligen talento en minutos. Te devuelvo el favor: tres preguntas sobre tu startup y te digo qué necesita tu marca para la etapa en la que están.</p>
+    <div class="spacer"></div>
+    <button class="cta" data-go="1">Empezar · 30 segundos</button>
+    <button class="ghost" data-go="cand">Vine a buscar laburo, no a contratar</button>
+  </section>
+
+  <section id="s1">
+    <div class="eyebrow">1 de 3</div>
+    <h2>¿En qué etapa está la startup?</h2>
+    <div class="opts" data-q="etapa">
+      <button class="opt" data-v="mvp">Idea o MVP<span>Validando, con el producto a medio armar.</span></button>
+      <button class="opt" data-v="seed">Pre-seed o seed<span>Primeros clientes, primera ronda.</span></button>
+      <button class="opt" data-v="serie">Serie A en adelante<span>Escalando equipo y mercado.</span></button>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="eyebrow">2 de 3</div>
+    <h2>¿Qué les frena hoy con la marca?</h2>
+    <div class="opts" data-q="freno">
+      <button class="opt" data-v="mvp">El MVP tiene cara de MVP<span>El logo salió de Canva un domingo a la noche.</span></button>
+      <button class="opt" data-v="ronda">Vamos a levantar y el deck no acompaña<span>La historia está, pero no se ve.</span></button>
+      <button class="opt" data-v="growth">Lanzamos y nadie publica nada<span>Growth pide contenido y no hay quien lo haga.</span></button>
+      <button class="opt" data-v="escala">Crecimos y cada equipo hace su marca<span>Producto, ventas y redes parecen tres empresas.</span></button>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="eyebrow">3 de 3</div>
+    <h2>¿Cómo lo resolverían?</h2>
+    <div class="opts" data-q="modo">
+      <button class="opt" data-v="sprint">Un sprint cerrado<span>Semanas, no meses. Entra, entrega y queda andando.</span></button>
+      <button class="opt" data-v="fee">Un fee mensual<span>Alguien senior part time, sin sumar headcount.</span></button>
+      <button class="opt" data-v="inhouse">Sumarlo al equipo<span>Brand designer o brand manager in-house.</span></button>
+    </div>
+  </section>
+
+  <section id="res">
+    <div class="eyebrow" id="rEyebrow">Tu resultado</div>
+    <h2 id="rTitle"></h2>
+    <p id="rText"></p>
+    <div class="card"><div class="k">Algo parecido que ya hice</div><div class="v" id="rProof"></div></div>
+    <a class="btn cta" id="rWa" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+    <a class="btn ghost" id="rLink" target="_blank" rel="noopener"></a>
+    <details class="all"><summary>Ver las cuatro formas de trabajar conmigo</summary>
+      <ul>
+        <li><b>Brand sprint</b>Identidad, sistema y piezas clave en pocas semanas. Proyecto cerrado.</li>
+        <li><b>Contenido mensual</b>Plan, foto, video y piezas para growth, con un fee fijo.</li>
+        <li><b>Brand lead fractional</b>Dirección de marca senior part time, sin sumar headcount.</li>
+        <li><b>Me sumo al equipo</b>Si la propuesta y el valor cierran, in-house.</li>
+      </ul>
+    </details>
+    <div class="reveal">
+      <div class="eyebrow">Lo que acabás de vivir</div>
+      <ol>
+        <li>Un sticker chico que te dio curiosidad.</li>
+        <li>Una web que sabía de dónde venías.</li>
+        <li>Tres preguntas en lugar de un formulario.</li>
+        <li>Una respuesta pensada para tu etapa, a un toque de hablar.</li>
+      </ol>
+      <p class="small"><span id="num"></span>Eso hago para marcas: que las encuentren, las entiendan y sepan qué hacer después. Y del otro lado, cada escaneo se mide.</p>
+    </div>
+    <button class="ghost" data-go="0">Volver a empezar</button>
+  </section>
+
+  <section id="cand">
+    <div class="eyebrow">Entre colegas</div>
+    <h2>Esta noche estamos del mismo lado de la mesa.</h2>
+    <p>Suerte en las entrevistas. Un favor: si en tu mesa hay alguien de una startup que necesite marca o contenido, pasale este sticker.</p>
+    <p>Y si algún día arrancás tu propio proyecto, ya sabés dónde estoy.</p>
+    <div class="spacer"></div>
+    <a class="btn cta" href="../" target="_blank" rel="noopener">Ver mi portfolio</a>
+    <button class="ghost" data-go="0">Volver</button>
+  </section>
+
+  <section id="stats">
+    <div class="eyebrow">Solo para vos</div>
+    <h2>Cómo va el sticker</h2>
+    <table><thead><tr><th>Frase</th><th>Escaneos</th><th>WhatsApp</th></tr></thead><tbody id="sBody"></tbody></table>
+    <p class="small" style="margin-top:14px" id="sNote">Cargando…</p>
+  </section>
+</main>
+<footer>Guille G. · willia · <a href="../estudio/">estudio</a> · <a href="../">portfolio</a></footer>
+
+<script>
+{
+const WA="5491149356044",STUDIO="https://heywillia.github.io/estudio/",PORT="https://heywillia.github.io/";
+const API="https://countapi.mileshilliard.com/api/v1/",NS="heywillia-speed-1512-";
+const qs=new URLSearchParams(location.search);
+const ref=(qs.get("f")||"x").toLowerCase().replace(/[^a-z]/g,"").slice(0,1)||"x";
+const STAGE={mvp:"Idea o MVP",seed:"Pre-seed o seed",serie:"Serie A en adelante"};
+const R={
+  marca:{t:"Brand sprint para salir al mercado.",x:"Identidad, sistema básico y un kit para landing, deck y redes, para que el producto se vea tan serio como lo que resuelve. Sprint cerrado y, si después quieren, la sostengo por mes.",p:"Ethereum Lima: identidad desde cero para un evento cripto, con un símbolo que esconde la palabra LIMA, llevada al escenario frente a unas 400 personas.",l:"Ver cómo trabaja el estudio",u:STUDIO},
+  ronda:{t:"Una marca a la altura de la ronda.",x:"Que lo que cuentan en el pitch se vea del tamaño de lo que piden: identidad ajustada, deck y landing que cuenten la misma historia. Sprint cerrado, antes de salir a levantar.",p:"Ludé: identidad desde cero y un brandbook de 55 páginas que cuenta la marca para que cualquiera la entienda y la use.",l:"Ver cómo trabaja el estudio",u:STUDIO},
+  plan:{t:"Sprint de contenido para el lanzamiento.",x:"Estrategia, tono, formatos y una primera tanda de piezas listas para publicar. Si funciona, seguimos con un fee mensual.",p:"Grupo Home Market: contenido desde 2021, con tonos distintos para su público final y para comercios en la misma cuenta.",l:"Ver cómo trabaja el estudio",u:STUDIO},
+  contenido:{t:"Contenido mensual para growth.",x:"Plan, foto, video y piezas todos los meses, con un fee fijo. Ustedes se ocupan del producto y la marca sigue apareciendo.",p:"Grupo Home Market: contenido mensual desde 2021, con tonos distintos para su público final y para comercios en la misma cuenta.",l:"Ver cómo trabaja el estudio",u:STUDIO},
+  sistema:{t:"Un sistema de marca para escalar.",x:"Guidelines y piezas base para que producto, ventas y redes hablen igual, aunque el equipo crezca cada mes.",p:"Bhassa Toyota: actualicé un símbolo de casi 40 años sin que la gente dejara de reconocerlo, y lo llevé a 3 sucursales.",l:"Ver cómo trabaja el estudio",u:STUDIO},
+  fractional:{t:"Un brand lead fractional.",x:"Alguien senior que decide, ordena proveedores y sostiene la marca, por un fee mensual y sin sumar headcount.",p:"Más de diez años dirigiendo marcas y coordinando foto, video, redes y web. Además construyo PWAs propias con IA.",l:"Ver casos y CV",u:PORT},
+  equipo:{t:"Me sumo al equipo.",x:"Como brand designer senior, brand manager o dirección de arte. Si la propuesta y el valor cierran, hablemos.",p:"Webs, canales y key visuals para tres marcas del Grupo GreenCo. Además integro IA en el proceso y desarrollo PWAs propias.",l:"Ver casos y CV",u:PORT}
+};
+function recommend(a){
+  if(a.modo==="inhouse")return"equipo";
+  if(a.freno==="ronda")return"ronda";
+  if(a.freno==="growth")return a.modo==="sprint"?"plan":"contenido";
+  if(a.freno==="escala")return a.modo==="fee"?"fractional":"sistema";
+  return a.modo==="fee"&&a.etapa==="serie"?"fractional":"marca";
+}
+let a={},num=null;
+const $=id=>document.getElementById(id);
+function hit(key,cb){
+  try{
+    const c=new AbortController();setTimeout(()=>c.abort(),2500);
+    fetch(API+"hit/"+NS+key,{signal:c.signal,keepalive:true}).then(r=>r.json()).then(j=>cb&&cb(parseInt(j.value,10))).catch(()=>{});
+  }catch(e){}
+}
+function seen(k){try{if(sessionStorage.getItem(k))return true;sessionStorage.setItem(k,"1")}catch(e){}return false}
+function dots(n){document.querySelectorAll("#dots b").forEach((b,i)=>b.className=i<n?"on":"")}
+function go(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("show"));
+  $(id.length<3?"s"+id:id).classList.add("show");
+  dots(id==="res"?3:(/^\d$/.test(id)?Math.max(0,+id-1):0));
+  window.scrollTo(0,0);
+}
+function show(){
+  const k=recommend(a),r=R[k],st=STAGE[a.etapa]||"";
+  $("rEyebrow").textContent="Tu resultado · "+st;
+  $("rTitle").textContent=r.t;$("rText").textContent=r.x;$("rProof").textContent=r.p;
+  const msg="Hola Guille, te escaneé en el Speed Recruiting. Somos una startup en etapa "+st.toLowerCase()+" y mi resultado fue: "+r.t.replace(/\.$/,"").toLowerCase()+". Somos ... (ref "+ref.toUpperCase()+")";
+  $("rWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  $("rWa").dataset.k=k;
+  $("rLink").textContent=r.l;$("rLink").href=r.u;
+  if(num)$("num").textContent="Sos la persona número "+num+" que escanea esto. ";
+  if(!seen("r-"+k))hit("res-"+k);
+  go("res");
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-go]");
+  if(t){if(t.dataset.go==="0")a={};if(t.dataset.go==="cand"&&!seen("cand"))hit("cand");go(t.dataset.go);return}
+  if(e.target.closest("#rWa")){if(!seen("wa"))hit("wa-"+ref);return}
+  const o=e.target.closest(".opt");if(!o)return;
+  const q=o.parentNode.dataset.q;a[q]=o.dataset.v;
+  if(q==="etapa")go("2");else if(q==="freno")go("3");else show();
+});
+if(qs.has("stats")){
+  go("stats");
+  const rows=[["a","Si sos una startup…"],["b","Speed recruiting, al revés"],["c","No es un QR…"],["x","Sin sticker"]];
+  const get=k=>fetch(API+"get/"+NS+k).then(r=>r.json()).then(j=>parseInt(j.value,10)||0).catch(()=>null);
+  Promise.all(rows.flatMap(([c])=>[get("scan-"+c),get("wa-"+c)])).then(v=>{
+    if(v.every(x=>x===null)){$("sNote").textContent="No pude leer el contador ahora. Probá de nuevo en un rato.";return}
+    $("sBody").innerHTML=rows.map(([c,n],i)=>"<tr><td>"+n+"</td><td>"+(v[2*i]??"–")+"</td><td>"+(v[2*i+1]??"–")+"</td></tr>").join("");
+    $("sNote").textContent="Cuenta personas, no recargas. WhatsApp = toques en el botón.";
+  });
+}else if(!seen("scan")){
+  hit("total",n=>{num=n;if($("res").classList.contains("show"))$("num").textContent="Sos la persona número "+n+" que escanea esto. "});
+  hit("scan-"+ref);
+}
+}
+</script>
+</body>
+</html>
